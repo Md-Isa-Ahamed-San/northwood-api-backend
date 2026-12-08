@@ -1,0 +1,123 @@
+{
+  "info": {
+    "name": "Northwood Goods QA API Collection",
+    "_postman_id": "nw-sqa-m05-collection-2026",
+    "description": "1:1 Postman Collection matching Module 05 slides and http://localhost:4000/api",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:4000/api" },
+    { "key": "token", "value": "nw_tok_rahim_2026_demo" },
+    { "key": "apiKey", "value": "nw-demo-key-2026" }
+  ],
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "POST Login (Valid - Rahim)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"rahim@test.com\",\n  \"password\": \"Pass@123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "POST Login (Wrong Password - API-BUG-01)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"email\": \"rahim@test.com\",\n  \"password\": \"Wrong@123\"\n}" },
+            "url": "{{baseUrl}}/auth/login"
+          }
+        },
+        {
+          "name": "GET Profile (Bearer Token)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/profile"
+          }
+        },
+        {
+          "name": "GET Admin Stats (403 Forbidden)",
+          "request": {
+            "method": "GET",
+            "header": [{ "key": "Authorization", "value": "Bearer {{token}}" }],
+            "url": "{{baseUrl}}/admin/stats"
+          }
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "GET All Products",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products" }
+        },
+        {
+          "name": "GET Product #1",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products/1" }
+        },
+        {
+          "name": "GET Unknown Product (404)",
+          "request": { "method": "GET", "url": "{{baseUrl}}/products/999" }
+        },
+        {
+          "name": "POST Create Product (Valid)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Travel Notebook\",\n  \"category\": \"office\",\n  \"price\": 550,\n  \"inStock\": true\n}" },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "POST Negative Price (API-BUG-02)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Broken Price Item\",\n  \"category\": \"office\",\n  \"price\": -500\n}" },
+            "url": "{{baseUrl}}/products"
+          }
+        },
+        {
+          "name": "PATCH Update Product Price",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"price\": 1350\n}" },
+            "url": "{{baseUrl}}/products/7"
+          }
+        },
+        {
+          "name": "DELETE Product #7",
+          "request": { "method": "DELETE", "url": "{{baseUrl}}/products/7" }
+        }
+      ]
+    },
+    {
+      "name": "Orders & Utilities",
+      "item": [
+        {
+          "name": "POST Create Order (SAVE10)",
+          "request": {
+            "method": "POST",
+            "header": [
+              { "key": "Content-Type", "value": "application/json" },
+              { "key": "Authorization", "value": "Bearer {{token}}" }
+            ],
+            "body": { "mode": "raw", "raw": "{\n  \"productId\": 1,\n  \"qty\": 1,\n  \"coupon\": \"SAVE10\"\n}" },
+            "url": "{{baseUrl}}/orders"
+          }
+        },
+        {
+          "name": "POST Reset Demo Data",
+          "request": { "method": "POST", "url": "{{baseUrl}}/reset" }
+        }
+      ]
+    }
+  ]
+}

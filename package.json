@@ -1,0 +1,14 @@
+{
+  "name": "northwood-api-backend",
+  "version": "1.0.0",
+  "description": "Standalone practice REST API backend (port 4000) for Programming Hero SQA Module 05 (API Testing with Postman).",
+  "type": "module",
+  "scripts": {
+    "start": "node src/server.js",
+    "dev": "node --watch src/server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  }
+}
