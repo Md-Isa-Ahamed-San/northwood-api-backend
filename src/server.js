@@ -2,14 +2,18 @@ import express from "express";
 import cors from "cors";
 import { API_KEY, createSeedState } from "./data/seed.js";
 import { getDocsHtml } from "./docs.js";
+import { createRateLimiter } from "./rateLimit.js";
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 4000);
 // Set SEEDED_BUGS=false to verify fixed behavior; true by default for QA practice.
 const SEEDED_BUGS = process.env.SEEDED_BUGS !== "false";
 
+// Trust reverse proxy (e.g. Render) so req.ip reflects the student's real IP.
+app.set("trust proxy", 1);
 app.use(cors());
 app.use(express.json());
+app.use("/api", createRateLimiter());
 
 let db = createSeedState();
 
