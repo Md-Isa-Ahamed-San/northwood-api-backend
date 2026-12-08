@@ -1,6 +1,7 @@
 import express from "express";
 import cors from "cors";
 import { API_KEY, createSeedState } from "./data/seed.js";
+import { getDocsHtml } from "./docs.js";
 
 const app = express();
 const PORT = Number(process.env.PORT ?? 4000);
@@ -18,6 +19,11 @@ function getBearerUser(req) {
   const token = header.slice("Bearer ".length).trim();
   return db.users.find((u) => u.token === token) ?? null;
 }
+
+// 0. Interactive API Documentation UI
+app.get("/", (_req, res) => {
+  res.status(200).type("html").send(getDocsHtml({ seededBugs: SEEDED_BUGS }));
+});
 
 // 1. Health & Reset
 app.get("/api/health", (_req, res) => {
